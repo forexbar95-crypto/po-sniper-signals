@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>PO Sniper Signals</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="logo">✦</div><div><b>PO SNIPER</b><small>REAL-TIME SIGNAL TERMINAL</small></div></div>
+  <div class="status"><i></i><span id="feedStatus">DEMO MODE · NO LIVE FEED CONNECTED</span></div>
+  <div class="clock" id="clock">--:--:--</div>
+</header>
+<main>
+<section class="hero">
+ <div><p class="eyebrow">PRICE ACTION · CANDLE STRUCTURE · MOMENTUM</p><h1>Precision starts<br><span>with confirmation.</span></h1>
+ <p class="sub">A price-action signal workspace with five-second scanning, transparent reasoning and live-feed checks.</p></div>
+ <div class="hero-card"><small>ENGINE STATUS</small><strong id="engineState">READY</strong><span>Waiting for verified market data</span><div class="pulse"></div></div>
+</section>
+<section class="controls panel">
+ <div class="control"><label>MARKET TYPE</label><select id="marketType"><option value="real">Real market</option><option value="otc">OTC (requires OTC feed)</option></select></div>
+ <div class="control"><label>ASSET</label><select id="asset"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CAD</option><option>GBP/JPY</option><option>EUR/JPY</option><option>BTC/USD</option><option>XAU/USD</option></select></div>
+ <div class="control"><label>TIMEFRAME</label><select id="timeframe"><option value="5s">5 seconds</option></select></div>
+ <div class="button-stack"><button id="scanBtn" class="primary">SCAN NOW <span>↗</span></button><button id="autoBtn" class="ghost">STOP AUTO SCAN</button><small id="autoStatus">AUTO SCAN: ON · EVERY 5 SECONDS</small></div>
+</section>
+<section class="grid">
+ <article class="panel signal-panel">
+  <div class="panel-head"><div><p class="eyebrow">LATEST SETUP</p><h2>Signal feed</h2></div><span class="tag neutral" id="signalTag">NO SIGNAL</span></div>
+  <div class="signal-empty" id="signalEmpty"><div class="crosshair">◎</div><h3>Waiting for live feed</h3><p>Connect a verified market-data endpoint. No prices or signals are fabricated.</p></div>
+  <div id="signalResult" class="hidden">
+   <div class="direction" id="direction">—</div><div class="asset-line"><b id="signalAsset">—</b><span id="signalTime">—</span></div>
+   <div class="metrics"><div><small>ENTRY PRICE</small><b id="entryPrice">—</b></div><div><small>SCAN INTERVAL</small><b>5 seconds</b></div><div><small>CONFLUENCE</small><b id="confidence">—</b></div></div>
+   <h4>Confluence checks</h4><ul id="reasons"></ul>
+   <p class="disclaimer">Signals are analytical prompts, not guarantees. Confirm price and execution on your broker.</p>
+  </div>
+ </article>
+ <article class="panel">
+  <div class="panel-head"><div><p class="eyebrow">ENGINE BREAKDOWN</p><h2>Analysis layers</h2></div><span class="tag neutral">5S</span></div>
+  <div class="layer"><span><b>Market structure</b><small>Recent swing break</small></span><b id="structureLayer" class="pending">WAITING</b></div>
+  <div class="layer"><span><b>Candle pattern</b><small>Engulfing / wick rejection</small></span><b id="patternLayer" class="pending">WAITING</b></div>
+  <div class="layer"><span><b>Momentum</b><small>Impulse vs recent candle range</small></span><b id="momentumLayer" class="pending">WAITING</b></div>
+  
+  <div class="layer"><span><b>Confluence score</b><small>Rule-based price-action score</small></span><b id="scoreLayer" class="pending">WAITING</b></div>
+  <div class="note"><b>Feed requirements</b><p>At least 20 timestamped OHLC candles are required. OTC remains disabled until a broker-authorized OTC feed is connected.</p></div>
+ </article>
+</section>
+<section class="panel history">
+ <div class="panel-head"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Signal history</h2></div><button class="ghost" id="clearBtn">Clear history</button></div>
+ <div class="table-wrap"><table><thead><tr><th>TIME</th><th>MARKET</th><th>ASSET</th><th>SIGNAL</th><th>CONFIDENCE</th><th>STATUS</th></tr></thead><tbody id="historyBody"><tr><td colspan="6" class="empty">No signals recorded yet.</td></tr></tbody></table></div>
+</section>
+<footer><span>PO SNIPER SIGNALS · INDEPENDENT ANALYSIS TOOL</span><span>Trading involves risk. No signal guarantees a profit.</span></footer>
+</main>
+</div>
+<script src="signal-engine.js"></script>
+<script src="app.js"></script>
+</body></html>
